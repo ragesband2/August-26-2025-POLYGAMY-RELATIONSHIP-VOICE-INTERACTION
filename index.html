@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationship Voice Interaction</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary-color: #ff0066;
+            --secondary-color: #00cc99;
+            --dark-bg: #121212;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #ff0066, #00cc99);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .theme-explanation {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nickname-section {
+            margin: 3rem 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .nickname-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .nickname-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nickname-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 204, 153, 0.3);
+        }
+        
+        .nickname-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 102, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .nickname-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .nickname-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .gallery-image {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.3s ease;
+        }
+        
+        .gallery-image:hover img {
+            filter: saturate(1.5) brightness(1.2);
+        }
+        
+        /* Animation Keyframes */
+        @keyframes hueRotation {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 5px var(--primary-color);
+                filter: drop-shadow(0 0 5px var(--primary-color));
+            }
+            50% { 
+                box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color);
+                filter: drop-shadow(0 0 15px var(--primary-color)) drop-shadow(0 0 25px var(--primary-color));
+            }
+        }
+        
+        .animate-hue {
+            animation: hueRotation 4s linear infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nickname-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>POLYGAMY RELATIONSHIP VOICE INTERACTION</h1>
+            <p class="subtitle">Click words or images to hear AI voices discussing relationship dynamics</p>
+        </header>
+        
+        <div class="theme-explanation">
+            <h2>Theme Explanation:</h2>
+            <p>This interactive experience explores the contrast between monogamous and polygamous relationships through user-generated nicknames and dynamic visuals.</p>
+            <p><strong>Green Flags:</strong> Positive indicators in polygamous relationships<br>
+               <strong>Red Flags:</strong> Warning signs in monogamous relationships</p>
+        </div>
+        
+        <div class="nickname-section">
+            <h2 class="section-title">Mga Nickname ng User</h2>
+            <div class="nickname-grid" id="userNicknames"></div>
+        </div>
+        
+        <div class="nickname-section">
+            <h2 class="section-title">Mga Nickname ni Keino Hugo</h2>
+            <div class="nickname-grid" id="keinoNicknames"></div>
+        </div>
+        
+        <div class="image-gallery" id="imageGallery"></div>
+        
+        <footer>
+            <p>Interactive Relationship Dynamics Explorer | Click elements to hear perspectives</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample audio URLs (replace with actual AI voice service endpoints)
+        const audioUrls = {
+            polygamy: 'https://example.com/audio/polygamy.mp3',
+            monogamy: 'https://example.com/audio/monogamy.mp3',
+            success: 'https://example.com/audio/success.mp3',
+            failure: 'https://example.com/audio/failure.mp3'
+        };
+        
+        // User nicknames data
+        const userNicknames = [
+            "tama tama", "nakakasawa monogamy", "habambuhay na tanga", "marami kasing cards dun e",
+            "pangit talo ka sa 1 is to 1", "demonyo 1 is to 1 marami masaya", "alamin ko muna kung red or green flag yan",
+            "sya tanga kung hindi nyako mahal", "hindi ko naman sya mahal sa una palang e", "sana hindi ko na sya sinagot pre",
+            "sana sya nanligaw pre", "kaya lang nambabae isang tao", "iwan si ex mono pati biga putaena hindi ngako",
+            "tanga", "kung ako makikipagkaibigan age 30 try ko", "subukan nila saktan feelings ko",
+            "dapat may third party nayan e ganun", "pero kung hindi ko anak yan kasi nga",
+            "nagjak0l or s*x hindi birdgin sila ni 3rd party", "oo wala kasi syang respeto",
+            "kaya pangit nung 1 is to 1 gets", "sa panahon ngayon maraming babae utak na e",
+            "tignan mo yung mga nakikita kong fb myday", "no selos issues pero kasi dyan ako ginawang",
+            "tanga ng mga exes ko", "utak hindi puso machine gun gawin syang tanga",
+            "may iba pa naman dyan e", "true sya nakipagbreak ako nakipagbreak narin",
+            "90 exes wasak hindi makamove on diba", "oo putangina nila hindi nakakatuwa yun",
+            "utak pre move on puso hold on", "utak ka mo hospital dun ako nakatira e hahah",
+            "may boundaries naman dun e", "puso may saltik kung utak target wala kang talo",
+            "kung makakamove on ako mabilis", "friends lang kaya ko ibigay",
+            "pero kung hanggang friends sila na babae", "na may third party rants",
+            "kung sila lalayo ako lalayo", "oo utak pinagana nabisto sila tanga hindi ako",
+            "oo", "ako makikipagbreak kung sya nakipagbreak", "oo polygamy hindi nakakapagod",
+            "monogamy stuck drain putaena lagi nalang", "oo may iba pa namang slots hindi nagwork",
+            "kaya sya ganun", "ayoko sa babae kung nakipagkaibigan", "selos sana polygamy nalang ako diba",
+            "sana sya tanga hindi ako", "sana yoko 1 is to 1", "para pumasok tunay nilang kulay",
+            "sa mga nambabae hindi cheating yun", "malamang lahat ng pagkain sa dagat",
+            "matutuka mo kasi polygamy era na kami", "edi makain sya pre ng isang dragon",
+            "ex na nga babalikan pa", "oo putaena reject agad iwan ex hanap iba",
+            "reject parin kung sya nakipagbreak", "oo payag ako mangalahati basta loyal sila sa isa",
+            "marami ako nanay basta walang sabit sa kabila", "putaena kung self love sila hindi ko sila mahal",
+            "monogamy pinaglalaruan ni utak ang puso", "polygamy kami lahat ay totoo",
+            "kasi SEAMANLOLOKO SILA", "KAKAMOVE ON LANG", "TAENA INULIT NANAMAN",
+            "HINDI SILA NADALA", "IPATUPAD NA ITO SA PILIPINAS NGAYON", "MALAMANG BASTA PUSO",
+            "KUNG MAY UMALIS MAY NATITIRA SA PITAKA", "kung utak binaril sayo may magagawa ka",
+            "legit hindi ganda ang hahapin ko sa mga relasyon", "kundi utak puso rin",
+            "aanhin mo ang ganda ng puso kung utak talo tayo", "wasak ka kapag ganun",
+            "tama kapag yung bulaklak ng 1 is to 1 nalanta", "tama kaya iwan na si ex mono biga",
+            "polygamy maraming slots sa casino gets", "oo na hahah a"
+        ];
+        
+        // Keino Hugo nicknames data
+        const keinoNicknames = [
+            "ako rin pre gusto ko mging babaero", "polygamy malupet wala kang talo",
+            "ayaw mo na ng marriage diba", "pagsya palpak pre ayaw mo na",
+            "kung malibog babae papatulan mo", "kung umayaw kasi walang boundaries",
+            "edi copy paste utak target natin dun", "para makamove on ng mabilis",
+            "broken ka pala e age 30 100 cards try mo lupet", "good nakamove on ka na minahal mo na sarili mo",
+            "kasi pre hindi ka na natatakot mabisto", "sila may kasalanan dun hindi ikaw",
+            "gg sa panahon ngayon puro utak e noh", "tama tama walang sikreto hindi nabubunyag",
+            "sabay ka ng aayaw ganun", "ah kaya pala polygamy ang gamot sa kalusugan",
+            "pre anong ramdam mo galit ka diba", "tama yan na naghihigante sa hindi mo pag-aari",
+            "kasi ang green flags marami kang nanay", "isang nanay ex reject agad",
+            "alam mo 3 month rule ilan na ex mo nun", "dahil sa 1 is to 1 lang",
+            "rational think tama utak nalang ganahin mo", "galing mental math sa broken hahha",
+            "yezzz tama tama", "si polygamy pre spg", "1 is to 1 ayaw mo na sa monogam",
+            "sabagay iba naman kasi tayo ng trip e", "basta pre polygamy tayo",
+            "tama pre kasi ayaw ni rebound may agaw daw", "so ayaw mo 1 is to 1 utak monogamy tama",
+            "1 million ex puro monogamy", "10 trillion jowa kaya", "hayop sila pre kapag nileft ka sa gc may 3rdparty",
+            "kasi pre kahit polygamy ka talaga", "kahit utak catholic", "lahat may standards diba",
+            "kung mono kakamove on tapos biga ka", "pero hindi nagwork", "polygamy crush to all the first loves kaagad",
+            "kung lahat sila loyal may respeto sila sayo", "pero kung isang hindi ka mahal ni monogamy",
+            "pagkain yung natira hindi ikaw", "parang ex ka ba ex na sa monogamy",
+            "pano kung ayaw nya sa bigamy ano gagawin mo", "polygamy lahat invited",
+            "kung tutuusin mo dynamiko nga yun", "pero exclusive kasi pag marami diba",
+            "ah kasi mono gusto ni ex", "self love kasi utak yun e", "si joker ka ba",
+            "si monogamy at bigamy ka ba", "POLYGAMY WORLD ERA", "PAGSAPIT NG LUMANG CALENDAR",
+            "ANG AGE 30 PATAAS", "100 JOWA", "1K", "1 MILYON", "999.9 TRILLION JOWAS MASAYA",
+            "PERO KUNG BIHIRA UTAK", "malamang iwan si ex hanap ka iba ganun", "edi utak matimbang diba",
+            "wag mo balikan kasi pinitas nito ni 3rd party", "oo salamat sa payo mr at ms polygamy", "hahahha"
+        ];
+        
+        // Image gallery data
+        const imageGallery = [
+            { src: 'https://picsum.photos/seed/polygamy1/300/300.jpg', alt: 'Polygamy Relationship' },
+            { src: 'https://picsum.photos/seed/monogamy1/300/300.jpg', alt: 'Monogamy Relationship' },
+            { src: 'https://picsum.photos/seed/greenflag1/300/300.jpg', alt: 'Green Flag Indicator' },
+            { src: 'https://picsum.photos/seed/redflag1/300/300.jpg', alt: 'Red Flag Indicator' },
+            { src: 'https://picsum.photos/seed/relationship1/300/300.jpg', alt: 'Relationship Dynamics' },
+            { src: 'https://picsum.photos/seed/emotion1/300/300.jpg', alt: 'Emotional Connection' }
+        ];
+        
+        // Function to create nickname cards
+        function createNicknameCard(text, index) {
+            const card = document.createElement('div');
+            card.className = 'nickname-card';
+            card.innerHTML = `<div class="nickname-text">${text}</div>`;
+            
+            // Add click event for voice interaction
+            card.addEventListener('click', () => {
+                playVoice(text.includes('polygamy') ? 'polygamy' : 
+                         text.includes('monogamy') ? 'monogamy' :
+                         Math.random() > 0.5 ? 'success' : 'failure');
+                
+                // Add temporary animation
+                card.style.animation = 'none';
+                setTimeout(() => {
+                    card.classList.add('animate-glow');
+                    setTimeout(() => card.classList.remove('animate-glow'), 2000);
+                }, 10);
+            });
+            
+            return card;
+        }
+        
+        // Function to create image gallery items
+        function createImageItem(src, alt) {
+            const item = document.createElement('div');
+            item.className = 'gallery-image animate-hue';
+            item.innerHTML = `<img src="${src}" alt="${alt}">`;
+            
+            // Add click event for voice interaction
+            item.addEventListener('click', () => {
+                playVoice(Math.random() > 0.5 ? 'success' : 'failure');
+            });
+            
+            return item;
+        }
+        
+        // Function to play voice (placeholder)
+        function playVoice(type) {
+            console.log(`Playing ${type} voice...`);
+            // In a real implementation, you would use Web Audio API or connect to an AI voice service
+            // Example: new Audio(audioUrls[type]).play();
+        }
+        
+        // Render user nicknames
+        const userGrid = document.getElementById('userNicknames');
+        userNicknames.forEach((nickname, index) => {
+            userGrid.appendChild(createNicknameCard(nickname, index));
+        });
+        
+        // Render Keino Hugo nicknames
+        const keinoGrid = document.getElementById('keinoNicknames');
+        keinoNicknames.forEach((nickname, index) => {
+            keinoGrid.appendChild(createNicknameCard(nickname, index));
+        });
+        
+        // Render image gallery
+        const gallery = document.getElementById('imageGallery');
+        imageGallery.forEach(item => {
+            gallery.appendChild(createImageItem(item.src, item.alt));
+        });
+        
+        // Add global click handler for keywords
+        document.addEventListener('click', (e) => {
+            if (e.target.textContent.toLowerCase().includes('polygamy')) {
+                playVoice('polygamy');
+            } else if (e.target.textContent.toLowerCase().includes('monogamy')) {
+                playVoice('monogamy');
+            }
+        });
+    </script>
+</body>
+</html>
